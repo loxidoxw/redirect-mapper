@@ -1,0 +1,40 @@
+.landing-page {
+    --landing-surface: #fff;
+    --landing-ink: #25262c;
+    --landing-muted: #666873;
+    --landing-line: #e6e6ec;
+    --landing-panel: #f6f6f8;
+    --landing-accent: #6253d5;
+    --landing-accent-hover: #5143bd;
+    --landing-accent-soft: #eeebfc;
+    --landing-on-accent: #fff;
+    --landing-green: #267353;
+    --landing-green-soft: #edf7f0;
+    --landing-amber: #895b09;
+    --landing-amber-soft: #fcf6e8;
+    --landing-red: #a63c45;
+    --landing-red-soft: #fdf0f0;
+
+    font-family:
+        Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.dark .landing-page {
+    --landing-surface: #1c1d22;
+    --landing-ink: #e3e3e9;
+    --landing-muted: #a9aab7;
+    --landing-line: #303139;
+    --landing-panel: #18191e;
+    --landing-accent: #a195ff;
+    --landing-accent-hover: #b6acff;
+    --landing-accent-soft: #302947;
+    --landing-on-accent: #171328;
+    --landing-green: #78c7a2;
+    --landing-green-soft: #20372d;
+    --landing-amber: #d5b465;
+    --landing-amber-soft: #362f20;
+    --landing-red: #e18b92;
+    --landing-red-soft: #3b262b;
+
+    color-scheme: dark;
+}

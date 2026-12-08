@@ -1,0 +1,43 @@
+.workspace-theme {
+    --workspace-background: #f8f8fa;
+    --workspace-surface: #fff;
+    --workspace-sidebar: #f6f6f8;
+    --workspace-ink: #25262c;
+    --workspace-muted: #666873;
+    --workspace-line: #e6e6ec;
+    --workspace-hover: #f4f4f8;
+    --workspace-accent: #6253d5;
+    --workspace-accent-hover: #5143bd;
+    --workspace-accent-soft: #eeebfc;
+    --workspace-on-accent: #fff;
+    --workspace-green: #267353;
+    --workspace-green-soft: #edf7f0;
+    --workspace-amber: #805a12;
+    --workspace-amber-soft: #fcf6e8;
+    --workspace-red: #a63c45;
+    --workspace-red-soft: #fdf0f0;
+    --workspace-blue: #346397;
+    --workspace-blue-soft: #eef5fc;
+}
+
+.dark .workspace-theme {
+    --workspace-background: #15161a;
+    --workspace-surface: #1c1d22;
+    --workspace-sidebar: #18191e;
+    --workspace-ink: #e3e3e9;
+    --workspace-muted: #a9aab7;
+    --workspace-line: #303139;
+    --workspace-hover: #24252c;
+    --workspace-accent: #a195ff;
+    --workspace-accent-hover: #b6acff;
+    --workspace-accent-soft: #302947;
+    --workspace-on-accent: #171328;
+    --workspace-green: #78c7a2;
+    --workspace-green-soft: #20372d;
+    --workspace-amber: #d5b465;
+    --workspace-amber-soft: #362f20;
+    --workspace-red: #e18b92;
+    --workspace-red-soft: #3b262b;
+    --workspace-blue: #8eb9e6;
+    --workspace-blue-soft: #233145;
+}
