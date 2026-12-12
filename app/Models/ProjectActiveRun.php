@@ -11,6 +11,11 @@ class ProjectActiveRun extends Model
 
     public $incrementing = false;
 
+    protected $fillable = [
+        'project_id',
+        'match_run_id',
+    ];
+
     /** @return BelongsTo<Project, $this> */
     public function project(): BelongsTo
     {

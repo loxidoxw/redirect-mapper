@@ -9,6 +9,20 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class MatchRun extends Model
 {
+    protected $fillable = [
+        'project_id',
+        'request_id',
+        'source_import_id',
+        'target_import_id',
+        'status',
+        'phase',
+        'engine_version',
+        'normalisation_version',
+        'settings',
+        'map_revision',
+        'rows_total',
+    ];
+
     /** @return BelongsTo<Project, $this> */
     public function project(): BelongsTo
     {

@@ -8,6 +8,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ValidationRun extends Model
 {
+    protected $fillable = [
+        'match_run_id',
+        'map_revision',
+        'validation_version',
+        'status',
+        'critical_count',
+        'warning_count',
+    ];
+
     /** @return BelongsTo<MatchRun, $this> */
     public function matchRun(): BelongsTo
     {

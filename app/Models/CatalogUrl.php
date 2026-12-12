@@ -9,6 +9,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CatalogUrl extends Model
 {
+    protected $fillable = [
+        'catalog_import_id',
+        'row_number',
+        'original_url',
+        'normalised_url',
+        'normalised_url_hash',
+        'original_sku',
+        'normalised_sku',
+        'title',
+        'error_code',
+    ];
+
     /** @return BelongsTo<CatalogImport, $this> */
     public function catalogImport(): BelongsTo
     {

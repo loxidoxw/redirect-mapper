@@ -10,6 +10,16 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 class Project extends Model
 {
+    protected $fillable = [
+        'public_id',
+        'name',
+        'migration_type',
+        'source_origin',
+        'target_origin',
+        'user_id',
+        'archived_at',
+    ];
+
     /** @return BelongsTo<User, $this> */
     public function owner(): BelongsTo
     {

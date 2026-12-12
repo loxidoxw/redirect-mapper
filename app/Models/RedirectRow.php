@@ -9,6 +9,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class RedirectRow extends Model
 {
+    protected $fillable = [
+        'match_run_id',
+        'source_url_id',
+        'proposed_url_id',
+        'match_status',
+        'match_type',
+        'reason_code',
+        'match_score',
+        'review_state',
+        'decision_target_url',
+        'last_review_revision',
+    ];
+
     /** @return BelongsTo<MatchRun, $this> */
     public function matchRun(): BelongsTo
     {

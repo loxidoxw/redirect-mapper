@@ -1,3 +1,5 @@
+import type { InertiaLinkProps } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import '../workspace/workspace.css';
@@ -15,11 +17,15 @@ const migrationSteps = [
 
 export type MigrationStep = (typeof migrationSteps)[number]['id'];
 
+export type MigrationStepperProps = {
+    currentStep: MigrationStep;
+    stepLinks?: Partial<Record<MigrationStep, InertiaLinkProps['href']>>;
+};
+
 export function MigrationStepper({
     currentStep,
-}: {
-    currentStep: MigrationStep;
-}) {
+    stepLinks,
+}: MigrationStepperProps) {
     const currentIndex = migrationSteps.findIndex(
         ({ id }) => id === currentStep,
     );
@@ -35,18 +41,9 @@ export function MigrationStepper({
                 {migrationSteps.map(({ id, label }, index) => {
                     const active = id === currentStep;
                     const complete = index < currentIndex;
-
-                    return (
-                        <li
-                            key={id}
-                            aria-current={active ? 'step' : undefined}
-                            className={cn(
-                                'flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap text-(--workspace-muted)',
-                                complete && 'text-(--workspace-ink)',
-                                active &&
-                                    'font-semibold text-(--workspace-accent)',
-                            )}
-                        >
+                    const href = active ? undefined : stepLinks?.[id];
+                    const stepContent = (
+                        <>
                             <span
                                 aria-hidden="true"
                                 className={cn(
@@ -66,6 +63,32 @@ export function MigrationStepper({
                             {label}
                             {complete && (
                                 <span className="sr-only"> (completed)</span>
+                            )}
+                        </>
+                    );
+
+                    return (
+                        <li
+                            key={id}
+                            aria-current={active ? 'step' : undefined}
+                            className={cn(
+                                'flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap text-(--workspace-muted)',
+                                complete && 'text-(--workspace-ink)',
+                                active &&
+                                    'font-semibold text-(--workspace-accent)',
+                            )}
+                        >
+                            {href ? (
+                                <Link
+                                    href={href}
+                                    className="inline-flex items-center gap-1.5 rounded-sm underline-offset-2 hover:text-(--workspace-accent) hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--workspace-accent)"
+                                >
+                                    {stepContent}
+                                </Link>
+                            ) : (
+                                <span className="inline-flex items-center gap-1.5">
+                                    {stepContent}
+                                </span>
                             )}
                             {index + 1 < migrationSteps.length && (
                                 <ChevronRight

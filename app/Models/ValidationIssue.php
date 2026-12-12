@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class ValidationIssue extends Model
 {
+    protected $fillable = [
+        'validation_id',
+        'severity',
+        'type',
+        'fingerprint',
+        'details',
+    ];
+
     /** @return BelongsTo<ValidationRun, $this> */
     public function validationRun(): BelongsTo
     {

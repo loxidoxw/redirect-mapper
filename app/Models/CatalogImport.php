@@ -8,6 +8,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CatalogImport extends Model
 {
+    protected $fillable = [
+        'project_id',
+        'request_id',
+        'type',
+        'status',
+        'storage_key',
+        'original_name',
+        'file_sha256',
+        'file_bytes',
+        'column_mapping',
+        'normalisation_version',
+        'row_count',
+        'invalid_count',
+    ];
+
     /** @return BelongsTo<Project, $this> */
     public function project(): BelongsTo
     {

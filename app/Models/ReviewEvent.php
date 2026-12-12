@@ -7,6 +7,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReviewEvent extends Model
 {
+    protected $fillable = [
+        'redirect_row_id',
+        'actor_id',
+        'map_revision',
+        'action',
+        'before',
+        'after',
+    ];
+
     /** @return BelongsTo<RedirectRow, $this> */
     public function redirectRow(): BelongsTo
     {
